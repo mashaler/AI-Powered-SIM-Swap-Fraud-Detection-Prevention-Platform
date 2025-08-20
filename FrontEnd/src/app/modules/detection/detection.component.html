@@ -1,0 +1,135 @@
+<div class="detection-container">
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+      <div class="card">
+        <div class="card-header">
+          <h3>SIM Swap Fraud Detection</h3>
+          <p>Analyze transactions for potential SIM swap fraud</p>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="transactionForm" (ngSubmit)="onSubmit()">
+            <div class="row">
+              <!-- Phone Number -->
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="phoneNumber">Phone Number</label>
+                  <input 
+                    type="text" 
+                    class="form-control" 
+                    id="phoneNumber" 
+                    formControlName="phoneNumber"
+                    placeholder="10-digit phone number"
+                    [class.is-invalid]="submitted && f['phoneNumber']?.errors">
+                  <div *ngIf="submitted && f['phoneNumber']?.errors" class="invalid-feedback">
+                    <div *ngIf="f['phoneNumber']?.errors?.['required']">Phone number is required</div>
+                    <div *ngIf="f['phoneNumber']?.errors?.['pattern']">Phone number must be 10 digits</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Amount -->
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="amount">Amount ($)</label>
+                  <input 
+                    type="number" 
+                    class="form-control" 
+                    id="amount" 
+                    formControlName="amount"
+                    min="0"
+                    step="0.01"
+                    [class.is-invalid]="submitted && f['amount']?.errors">
+                  <div *ngIf="submitted && f['amount']?.errors" class="invalid-feedback">
+                    <div *ngIf="f['amount']?.errors?.['required']">Amount is required</div>
+                    <div *ngIf="f['amount']?.errors?.['min']">Amount must be positive</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recipient -->
+            <div class="form-group">
+              <label for="recipient">Recipient</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="recipient" 
+                formControlName="recipient"
+                [class.is-invalid]="submitted && f['recipient']?.errors">
+              <div *ngIf="submitted && f['recipient']?.errors" class="invalid-feedback">
+                <div *ngIf="f['recipient']?.errors?.['required']">Recipient is required</div>
+              </div>
+            </div>
+
+            <!-- Location -->
+            <div class="form-group">
+              <label for="location">Location (Optional)</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="location" 
+                formControlName="location"
+                placeholder="e.g., New York, NY">
+            </div>
+
+            <!-- Transaction Type -->
+            <div class="form-group">
+              <label for="transactionType">Transaction Type</label>
+              <select 
+                class="form-control" 
+                id="transactionType" 
+                formControlName="transactionType">
+                <option value="TRANSFER">Transfer</option>
+                <option value="WITHDRAWAL">Withdrawal</option>
+                <option value="PAYMENT">Payment</option>
+                <option value="DEPOSIT">Deposit</option>
+                <option value="OTHER">Other</option>
+              </select>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn btn-primary btn-lg btn-block" [disabled]="loading">
+              <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span>
+              Analyze for Fraud
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div *ngIf="result" class="card mt-4">
+        <div class="card-header">
+          <h4>Analysis Results</h4>
+        </div>
+        <div class="card-body">
+          <div class="result-summary">
+            <div class="risk-level" [ngClass]="getRiskClass(result.riskLevel)">
+              <h2>{{ result.riskLevel }} RISK</h2>
+              <p class="probability">{{ result.fraudProbability * 100 | number:'1.2-2' }}% probability of fraud</p>
+            </div>
+
+            <div class="recommendations">
+              <h5>Recommendations:</h5>
+              <p>{{ result.recommendations }}</p>
+            </div>
+
+            <div class="actions mt-3">
+              <button *ngIf="result.riskLevel === 'HIGH'" class="btn btn-danger mr-2">
+                <i class="fas fa-ban mr-1"></i> Block Transaction
+              </button>
+              <button *ngIf="result.riskLevel === 'MEDIUM'" class="btn btn-warning mr-2">
+                <i class="fas fa-shield-alt mr-1"></i> Request Verification
+              </button>
+              <button *ngIf="result.riskLevel === 'LOW'" class="btn btn-success mr-2">
+                <i class="fas fa-check mr-1"></i> Proceed
+              </button>
+              <button class="btn btn-outline-secondary">
+                <i class="fas fa-history mr-1"></i> View History
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

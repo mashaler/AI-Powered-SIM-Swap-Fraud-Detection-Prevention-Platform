@@ -1,0 +1,78 @@
+.dashboard-container {
+  padding: 20px;
+}
+
+.welcome-card {
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  color: white;
+  padding: 2rem;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.stats-card {
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.stats-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 1rem;
+  font-size: 1.5rem;
+}
+
+.stats-icon.primary {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.stats-icon.success {
+  background-color: #e8f5e9;
+  color: #388e3c;
+}
+
+.stats-icon.warning {
+  background-color: #fff3e0;
+  color: #f57c00;
+}
+
+.stats-content h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.2rem;
+}
+
+.stats-content p {
+  margin: 0 0 1rem 0;
+  color: #666;
+}
+
+.risk-badge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.risk-high {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+.risk-medium {
+  background-color: #fff3e0;
+  color: #ef6c00;
+}
+
+.risk-low {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}

@@ -1,0 +1,34 @@
+.navbar-brand {
+  font-weight: bold;
+}
+
+.navbar-nav .nav-link {
+  padding: 0.5rem 1rem;
+}
+
+.dropdown-menu {
+  border: none;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    background-color: #007bff;
+    padding: 1rem;
+    margin-top: 0.5rem;
+    border-radius: 0.25rem;
+  }
+  
+  .dropdown-menu {
+    background-color: #0069d9;
+  }
+  
+  .dropdown-item {
+    color: rgba(255, 255, 255, 0.8);
+  }
+  
+  .dropdown-item:hover {
+    color: white;
+    background-color: transparent;
+  }
+}

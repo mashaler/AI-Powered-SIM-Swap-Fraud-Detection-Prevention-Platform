@@ -1,0 +1,102 @@
+.detection-container {
+  padding: 20px;
+}
+
+.card {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: none;
+  margin-bottom: 20px;
+}
+
+.card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.card-header h3 {
+  margin: 0;
+  color: #343a40;
+}
+
+.card-header p {
+  margin: 0.5rem 0 0 0;
+  color: #6c757d;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.result-summary {
+  text-align: center;
+}
+
+.risk-level {
+  padding: 2rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.risk-level h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 2rem;
+}
+
+.risk-level .probability {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.risk-high {
+  background-color: #ffebee;
+  color: #c62828;
+  border: 2px solid #c62828;
+}
+
+.risk-medium {
+  background-color: #fff3e0;
+  color: #ef6c00;
+  border: 2px solid #ef6c00;
+}
+
+.risk-low {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  border: 2px solid #2e7d32;
+}
+
+.recommendations {
+  background-color: #f8f9fa;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.recommendations h5 {
+  margin: 0 0 1rem 0;
+  color: #495057;
+}
+
+.recommendations p {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 768px) {
+  .actions {
+    flex-direction: column;
+  }
+  
+  .actions button {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+}

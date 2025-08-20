@@ -1,0 +1,62 @@
+<div class="history-container">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h3>Detection History</h3>
+          <div class="filter-control">
+            <label for="riskFilter" class="mr-2">Filter by Risk:</label>
+            <select 
+              id="riskFilter" 
+              class="form-control form-control-sm" 
+              [(ngModel)]="filterRiskLevel"
+              (change)="applyFilter()"
+              style="width: auto; display: inline-block;">
+              <option value="ALL">All Levels</option>
+              <option value="HIGH">High Risk</option>
+              <option value="MEDIUM">Medium Risk</option>
+              <option value="LOW">Low Risk</option>
+            </select>
+          </div>
+        </div>
+        <div class="card-body">
+          <div *ngIf="loading" class="text-center">
+            <div class="spinner-border text-primary" role="status">
+              <span class="sr-only">Loading...</span>
+            </div>
+          </div>
+          
+          <div *ngIf="!loading && filteredDetections.length === 0" class="text-center">
+            <p>No detection history found.</p>
+            <a routerLink="/detection" class="btn btn-primary">Analyze Your First Transaction</a>
+          </div>
+          
+          <div *ngIf="!loading && filteredDetections.length > 0" class="table-responsive">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th>Risk Level</th>
+                  <th>Fraud Probability</th>
+                  <th>Recommendations</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let detection of filteredDetections">
+                  <td>
+                    <span class="risk-badge" [ngClass]="getRiskClass(detection.riskLevel)">
+                      {{ getRiskIcon(detection.riskLevel) }} {{ detection.riskLevel }}
+                    </span>
+                  </td>
+                  <td>{{ detection.fraudProbability * 100 | number:'1.2-2' }}%</td>
+                  <td>{{ detection.recommendations }}</td>
+                  <td>{{ detection.timestamp | date:'medium' }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

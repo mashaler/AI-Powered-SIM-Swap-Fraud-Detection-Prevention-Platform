@@ -1,0 +1,11 @@
+<div class="notification-container">
+  <div *ngFor="let notification of notifications" 
+       class="alert alert-dismissible fade show" 
+       [ngClass]="getNotificationClass(notification)">
+    <i class="fas" [ngClass]="getNotificationIcon(notification)"></i>
+    <span class="ml-2">{{ notification.message }}</span>
+    <button type="button" class="close" (click)="removeNotification(notification)">
+      <span>&times;</span>
+    </button>
+  </div>
+</div>
